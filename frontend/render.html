@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>MotoStudio · Performance Lab</title>
+    <style>
+      :root {
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #f4f7fa;
+        background: #070a0f;
+        --accent: #79e535;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+      body { background: radial-gradient(circle at 60% 35%, #17202b, #070a0f 70%); }
+      canvas { display: block; }
+      [hidden] { display: none !important; }
+      #stage { position: fixed; inset: 0; }
+      .hud { position: absolute; inset: 0; z-index: 4; pointer-events: none; user-select: none; }
+      .hud-brand {
+        position: absolute; top: 24px; left: 30px; display: flex; align-items: center; gap: 11px;
+        font-size: 10px; font-weight: 800; letter-spacing: .23em; color: #c7d0d9;
+      }
+      .hud-brand::before {
+        content: ""; width: 29px; height: 29px; border: 2px solid var(--accent); border-radius: 50%;
+        box-shadow: inset 0 0 12px color-mix(in srgb, var(--accent) 28%, transparent), 0 0 16px color-mix(in srgb, var(--accent) 25%, transparent);
+      }
+      .panel {
+        position: absolute; overflow: hidden; border: 1px solid #ffffff17; border-radius: 15px;
+        background: linear-gradient(145deg, #101721d9, #080d14a8);
+        box-shadow: 0 18px 55px #0008, inset 0 1px #ffffff0d;
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      }
+      .panel::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(115deg, #ffffff08, transparent 35%);
+      }
+      .specs { top: 76px; left: 26px; width: 266px; padding: 18px 19px 16px; }
+      .specs-head { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; }
+      .category {
+        display: inline-flex; align-items: center; min-height: 30px; padding: 0 15px; border-radius: 18px;
+        color: #ffd9b0; background: #5b3827b8; border: 1px solid #d8925738;
+        font-size: 15px; font-weight: 800; letter-spacing: .02em;
+      }
+      .model-number { font-size: 28px; line-height: 1; font-weight: 850; letter-spacing: -.04em; }
+      .spec-row {
+        display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 5px 0;
+        font-size: 11px; line-height: 1.25; color: #8795a5;
+      }
+      .spec-row dd, .spec-row dt { margin: 0; }
+      .spec-row dd { color: #e2e8ed; font-weight: 600; text-align: right; }
+      .variants { margin-top: 13px; padding-top: 12px; border-top: 1px solid #ffffff10; }
+      .variants-label { display: block; margin-bottom: 9px; color: #778696; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+      .swatches { display: flex; gap: 11px; align-items: center; }
+      .swatch {
+        position: relative; z-index: 2; width: 17px; height: 17px; padding: 0; border: 1px solid #ffffff48;
+        border-radius: 50%; background: var(--swatch); cursor: pointer; pointer-events: auto;
+        box-shadow: 0 0 0 3px transparent; transition: transform .2s, box-shadow .2s;
+      }
+      .swatch:hover { transform: scale(1.18); }
+      .swatch:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+      .swatch.is-active { box-shadow: 0 0 0 3px #0b1119, 0 0 0 4px var(--swatch), 0 0 15px var(--swatch); }
+      .stats { top: 82px; right: 27px; width: 222px; padding: 17px 18px 16px; }
+      .stats-title { margin: 0 0 15px; color: #eef3f6; font-size: 12px; font-weight: 850; letter-spacing: .08em; }
+      .stat { margin: 10px 0; }
+      .stat-label { display: block; margin-bottom: 5px; color: #9ba8b4; font-size: 8px; font-weight: 750; letter-spacing: .11em; }
+      .stat-track { height: 5px; overflow: hidden; border-radius: 4px; background: #ffffff12; }
+      .stat-fill {
+        width: 0; height: 100%; border-radius: inherit;
+        background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, #153c28), var(--accent));
+        box-shadow: 0 0 9px color-mix(in srgb, var(--accent) 48%, transparent);
+        transition: width 1.15s cubic-bezier(.2,.8,.2,1);
+      }
+      .is-ready .stat-fill { width: var(--value); }
+      .caption { position: absolute; left: 31px; bottom: 28px; }
+      .caption-meta { color: #8e9aa7; font-size: 13px; font-weight: 800; letter-spacing: .13em; }
+      .caption h1 { margin: 5px 0 0; font-size: clamp(29px, 3.1vw, 48px); line-height: 1; letter-spacing: -.045em; }
+      .controls-hint {
+        position: absolute; right: 29px; bottom: 27px; color: #82909e; font-size: 9px;
+        font-weight: 650; letter-spacing: .12em; text-transform: uppercase;
+      }
+      #loading {
+        position: absolute; inset: 0; z-index: 7; display: grid; place-items: center; pointer-events: none;
+        background: #070a0f; transition: opacity .55s;
+      }
+      #loading span { color: #a7b4c0; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
+      .is-ready #loading { opacity: 0; }
+      #error { position: absolute; left: 50%; top: 50%; z-index: 9; transform: translate(-50%,-50%); color: #ffb4a9; }
+      @media (max-width: 900px) {
+        .specs { left: 14px; width: 225px; }
+        .stats { right: 14px; width: 180px; }
+        .controls-hint { display: none; }
+      }
+      @media (max-width: 650px) {
+        .stats { display: none; }
+        .specs { transform: scale(.82); transform-origin: top left; }
+        .caption { left: 18px; bottom: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage" aria-label="Motocicleta procedural interactiva en un garaje 3D"></div>
+    <div class="hud" id="hud">
+      <div class="hud-brand">MOTOSTUDIO · PERFORMANCE LAB</div>
+      <section class="panel specs" aria-label="Especificaciones y pintura">
+        <div class="specs-head">
+          <span class="category" id="category">Deportiva</span>
+          <strong class="model-number" id="model-number">400</strong>
+        </div>
+        <dl id="spec-list"></dl>
+        <div class="variants">
+          <span class="variants-label">PINTURA · SELECCIÓN EN VIVO</span>
+          <div class="swatches" id="swatches">
+            <button class="swatch" style="--swatch:#79e535" data-color="#79e535" aria-label="Verde lima" title="Verde lima"></button>
+            <button class="swatch" style="--swatch:#d7263d" data-color="#d7263d" aria-label="Rojo racing" title="Rojo racing"></button>
+            <button class="swatch" style="--swatch:#1b4db1" data-color="#1b4db1" aria-label="Azul cobalto" title="Azul cobalto"></button>
+            <button class="swatch" style="--swatch:#f2c14e" data-color="#f2c14e" aria-label="Amarillo solar" title="Amarillo solar"></button>
+            <button class="swatch" style="--swatch:#15191f" data-color="#15191f" aria-label="Negro medianoche" title="Negro medianoche"></button>
+          </div>
+        </div>
+      </section>
+      <section class="panel stats" aria-label="Estadísticas de la motocicleta">
+        <h2 class="stats-title">PERSONALIZA</h2>
+        <div class="stat"><span class="stat-label">POTENCIA</span><div class="stat-track"><div class="stat-fill" data-stat="power"></div></div></div>
+        <div class="stat"><span class="stat-label">PAR MOTOR</span><div class="stat-track"><div class="stat-fill" data-stat="torque"></div></div></div>
+        <div class="stat"><span class="stat-label">FRENADA</span><div class="stat-track"><div class="stat-fill" data-stat="braking"></div></div></div>
+        <div class="stat"><span class="stat-label">AGILIDAD</span><div class="stat-track"><div class="stat-fill" data-stat="agility"></div></div></div>
+        <div class="stat"><span class="stat-label">TURISMO</span><div class="stat-track"><div class="stat-fill" data-stat="touring"></div></div></div>
+        <div class="stat"><span class="stat-label">CIRCUITO</span><div class="stat-track"><div class="stat-fill" data-stat="track"></div></div></div>
+      </section>
+      <div class="caption">
+        <div class="caption-meta" id="brand-year">KAWASAKI · 2024</div>
+        <h1 id="model-name">Ninja 400</h1>
+      </div>
+      <div class="controls-hint">Arrastra para orbitar · Rueda para zoom</div>
+    </div>
+    <div id="loading"><span>Construyendo experiencia 3D</span></div>
+    <div id="error" hidden></div>
+    <script type="module" src="/src/renderCover.js"></script>
+  </body>
+</html>

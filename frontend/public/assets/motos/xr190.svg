@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Honda XR 190L">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1119"/>
+      <stop offset="0.55" stop-color="#101c1a"/>
+      <stop offset="1" stop-color="#0a0f15"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.62" cy="0.38" r="0.75">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6df0bd"/>
+      <stop offset="1" stop-color="#127a55"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7da2c8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <rect width="800" height="520" fill="url(#grid)"/>
+  <rect width="800" height="520" fill="url(#glow)"/>
+  <text x="56" y="76" fill="#93a4b8" font-family="Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="6">HONDA</text>
+  <text x="744" y="76" text-anchor="end" fill="#5f7186" font-family="Segoe UI, Arial, sans-serif" font-size="13" letter-spacing="3">MOTOSTUDIO</text>
+  <ellipse cx="410" cy="452" rx="330" ry="26" fill="#000" opacity="0.45"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="232" cy="352" r="98" fill="#0a0d11" stroke="#1d2733" stroke-width="17"/>
+    <circle cx="232" cy="352" r="76" fill="none" stroke="#2c3949" stroke-width="6"/>
+    <circle cx="232" cy="352" r="47" fill="none" stroke="#43566b" stroke-width="5"/>
+    <circle cx="232" cy="352" r="9" fill="#34d399"/>
+    <circle cx="596" cy="352" r="98" fill="#0a0d11" stroke="#1d2733" stroke-width="17"/>
+    <circle cx="596" cy="352" r="76" fill="none" stroke="#2c3949" stroke-width="6"/>
+    <circle cx="596" cy="352" r="47" fill="none" stroke="#43566b" stroke-width="5"/>
+    <circle cx="596" cy="352" r="9" fill="#34d399"/>
+    <path d="M232 352L390 342L516 300" fill="none" stroke="#46586a" stroke-width="13"/>
+    <path d="M516 300L596 352" fill="none" stroke="#5a7186" stroke-width="11"/>
+    <path d="M596 352L558 250" fill="none" stroke="#5a7186" stroke-width="10"/>
+    <path d="M558 250L516 228" fill="none" stroke="#8aa2b8" stroke-width="8"/>
+    <path d="M390 342L436 388L508 374" fill="none" stroke="#3c4c5e" stroke-width="14"/>
+    <path d="M352 326H290L254 352" fill="none" stroke="#4e5f72" stroke-width="10"/>
+    <path d="M436 388L306 388" stroke="#6c7f93" stroke-width="8" fill="none"/>
+  </g>
+  <path d="M390 342L384 280L470 254L516 300Z" fill="#1a2430" stroke="#33435a" stroke-width="3"/>
+  <path d="M446 250L546 240L570 272L502 292L470 274Z" fill="url(#paint)"/>
+  <path d="M446 250L546 240L556 250L464 264Z" fill="#c8ffe8" opacity="0.5"/>
+  <path d="M322 284L398 262L448 288L404 312L328 306Z" fill="#121a23" stroke="#2e3d4f" stroke-width="3"/>
+  <path d="M322 284L398 262L406 272L334 294Z" fill="#26333f"/>
+  <path d="M546 240L570 208" stroke="#8aa2b8" stroke-width="7" fill="none"/>
+  <circle cx="570" cy="204" r="15" fill="#d7ffef" opacity="0.9"/>
+  <circle cx="570" cy="204" r="7" fill="#f4fffb"/>
+  <text x="56" y="432" fill="#e8eef6" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1">XR 190L</text>
+  <text x="58" y="462" fill="#93a4b8" font-family="Segoe UI, Arial, sans-serif" font-size="16" letter-spacing="4">ADVENTURE · 2023</text>
+</svg>
