@@ -1,0 +1,122 @@
+erDiagram
+    ROL ||--o{ USUARIO : asigna
+    USUARIO ||--o{ CONFIGURACION : guarda
+    MARCA ||--o{ VEHICULO : fabrica
+    CATEGORIA ||--o{ VEHICULO : clasifica
+    VEHICULO ||--o| MODELO_3D : tiene
+    VEHICULO ||--o{ COMPONENTE : contiene
+    ACABADO ||--o{ COMPONENTE : acabado_base
+    VEHICULO ||--o{ COMPATIBILIDAD : admite
+    ACCESORIO ||--o{ COMPATIBILIDAD : es_compatible
+    VEHICULO ||--o{ CONFIGURACION : usado_en
+    CONFIGURACION ||--o{ DETALLE_CONFIGURACION : detalla
+    COMPONENTE ||--o{ DETALLE_CONFIGURACION : pieza
+    COLOR ||--o{ DETALLE_CONFIGURACION : color
+    ACABADO ||--o{ DETALLE_CONFIGURACION : acabado
+
+    ROL {
+        int id PK
+        text nombre UK
+        text descripcion
+    }
+
+    USUARIO {
+        uuid id PK
+        text nombre
+        text correo UK
+        text contrasena_hash
+        int rol_id FK
+        text token_recuperacion
+        timestamptz expiracion_token
+        timestamptz creado_en
+    }
+
+    MARCA {
+        int id PK
+        text nombre UK
+        boolean activo
+    }
+
+    CATEGORIA {
+        int id PK
+        text nombre UK
+        boolean activo
+    }
+
+    VEHICULO {
+        int id PK
+        int marca_id FK
+        int categoria_id FK
+        text modelo
+        int anio
+        text descripcion
+        text imagen_portada
+        text estado
+    }
+
+    MODELO_3D {
+        int id PK
+        int vehiculo_id FK
+        text ruta_archivo
+        text formato
+        bigint tamano_bytes
+        timestamptz actualizado_en
+    }
+
+    COMPONENTE {
+        int id PK
+        int vehiculo_id FK
+        text nombre_malla
+        text etiqueta_visible
+        boolean editable
+        text color_base_hex
+        int acabado_base_id FK
+    }
+
+    COLOR {
+        int id PK
+        text nombre
+        text codigo_hex
+        boolean activo
+    }
+
+    ACABADO {
+        int id PK
+        text nombre
+        numeric roughness
+        numeric metalness
+        numeric clearcoat
+    }
+
+    ACCESORIO {
+        int id PK
+        text nombre
+        text tipo
+        text descripcion
+        text nombre_malla_3d
+        boolean activo
+    }
+
+    COMPATIBILIDAD {
+        int id PK
+        int vehiculo_id FK
+        int accesorio_id FK
+    }
+
+    CONFIGURACION {
+        uuid id PK
+        uuid usuario_id FK
+        int vehiculo_id FK
+        text nombre_diseno
+        jsonb accesorios_activos
+        timestamptz creado_en
+        timestamptz actualizado_en
+    }
+
+    DETALLE_CONFIGURACION {
+        int id PK
+        uuid configuracion_id FK
+        int componente_id FK
+        int color_id FK
+        int acabado_id FK
+    }

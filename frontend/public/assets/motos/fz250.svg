@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Yamaha FZ 250">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1119"/>
+      <stop offset="0.55" stop-color="#101b27"/>
+      <stop offset="1" stop-color="#0a0f15"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.65" cy="0.4" r="0.75">
+      <stop offset="0" stop-color="#ff6b1a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff6b1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8a45"/>
+      <stop offset="1" stop-color="#c84a09"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7da2c8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <rect width="800" height="520" fill="url(#grid)"/>
+  <rect width="800" height="520" fill="url(#glow)"/>
+  <text x="56" y="76" fill="#93a4b8" font-family="Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="6">YAMAHA</text>
+  <text x="744" y="76" text-anchor="end" fill="#5f7186" font-family="Segoe UI, Arial, sans-serif" font-size="13" letter-spacing="3">MOTOSTUDIO</text>
+  <ellipse cx="410" cy="452" rx="330" ry="26" fill="#000" opacity="0.45"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="232" cy="352" r="94" fill="#0a0d11" stroke="#1d2733" stroke-width="18"/>
+    <circle cx="232" cy="352" r="72" fill="none" stroke="#2c3949" stroke-width="6"/>
+    <circle cx="232" cy="352" r="44" fill="none" stroke="#43566b" stroke-width="5"/>
+    <circle cx="232" cy="352" r="9" fill="#ff6b1a"/>
+    <circle cx="596" cy="352" r="94" fill="#0a0d11" stroke="#1d2733" stroke-width="18"/>
+    <circle cx="596" cy="352" r="72" fill="none" stroke="#2c3949" stroke-width="6"/>
+    <circle cx="596" cy="352" r="44" fill="none" stroke="#43566b" stroke-width="5"/>
+    <circle cx="596" cy="352" r="9" fill="#ff6b1a"/>
+    <path d="M232 352L392 344L512 300" fill="none" stroke="#46586a" stroke-width="12"/>
+    <path d="M512 300L596 352" fill="none" stroke="#5a7186" stroke-width="10"/>
+    <path d="M596 352L560 258" fill="none" stroke="#5a7186" stroke-width="9"/>
+    <path d="M560 258L520 236" fill="none" stroke="#8aa2b8" stroke-width="7"/>
+    <path d="M392 344L432 382L502 370" fill="none" stroke="#3c4c5e" stroke-width="14"/>
+    <path d="M356 330H300L268 352" fill="none" stroke="#4e5f72" stroke-width="9"/>
+  </g>
+  <path d="M392 344L386 286L470 262L516 300Z" fill="#1a2430" stroke="#33435a" stroke-width="3"/>
+  <path d="M452 258L540 248L560 276L500 292L470 278Z" fill="url(#paint)"/>
+  <path d="M452 258L540 248L548 258L468 270Z" fill="#ffb27a" opacity="0.55"/>
+  <path d="M332 284L404 268L446 292L410 312L340 306Z" fill="#121a23" stroke="#2e3d4f" stroke-width="3"/>
+  <path d="M332 284L404 268L412 278L344 294Z" fill="#26333f"/>
+  <path d="M540 248L566 218" stroke="#8aa2b8" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <circle cx="566" cy="214" r="15" fill="#ffd9a8" opacity="0.9"/>
+  <circle cx="566" cy="214" r="7" fill="#fff6e6"/>
+  <path d="M300 352L258 372" stroke="#4e5f72" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <text x="56" y="432" fill="#e8eef6" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1">FZ 250</text>
+  <text x="58" y="462" fill="#93a4b8" font-family="Segoe UI, Arial, sans-serif" font-size="16" letter-spacing="4">NAKED · 2025</text>
+</svg>

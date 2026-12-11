@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Builds
+dist/
+build/
+.vite/
+
+# Backend (ignorar todo el directorio)
+backend/
+database/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# PostgreSQL embebido usado por las pruebas
+.pgdata/
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Capturas generadas localmente
+*.png.tmp

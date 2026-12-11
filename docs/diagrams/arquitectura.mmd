@@ -1,0 +1,177 @@
+erDiagram
+    ROL ||--o{ USUARIO : "asigna"
+    USUARIO ||--o{ CONFIGURACION : "guarda"
+    MARCA ||--o{ VEHICULO : "fabrica"
+    CATEGORIA ||--o{ VEHICULO : "clasifica"
+    VEHICULO ||--o| MODELO_3D : "tiene 1:1"
+    VEHICULO ||--o{ COMPONENTE : "contiene"
+    ACABADO ||--o{ COMPONENTE : "acabado base"
+    VEHICULO ||--o{ COMPATIBILIDAD : "admite"
+    ACCESORIO ||--o{ COMPATIBILIDAD : "es compatible"
+    VEHICULO ||--o{ CONFIGURACION : "usado en"
+    CONFIGURACION ||--o{ DETALLE_CONFIGURACION : "detalla"
+    COMPONENTE ||--o{ DETALLE_CONFIGURACION : "pieza"
+    COLOR ||--o{ DETALLE_CONFIGURACION : "color aplicado"
+    ACABADO ||--o{ DETALLE_CONFIGURACION : "acabado aplicado"
+
+    ROL {
+        int id PK
+        text nombre UK "Visitante | Usuario | Admin"
+    }
+
+    USUARIO {
+        uuid id PK
+        text nombre
+        text correo UK
+        text contrasena_hash "bcrypt"
+        int rol_id FK
+        text token_recuperacion "sha256"
+        timestamptz expiracion_token
+        timestamptz creado_en
+    }
+
+    MARCA {
+        int id PK
+        text nombre UK
+        boolean activo
+    }
+
+    CATEGORIA {
+        int id PK
+        text nombre UK "Sport | Naked | Touring | Adventure | Custom"
+        boolean activo
+    }
+
+    VEHICULO {
+        int id PK
+        int marca_id FK
+        int categoria_id FK
+        text modelo
+        int anio
+        text descripcion
+        text imagen_portada
+        text estado "activo | inactivo (CHECK)"
+    }
+
+    MODELO_3D {
+        int id PK
+        int vehiculo_id FK "UNIQUE"
+        text ruta_archivo
+        text formato "glb"
+        bigint tamano_bytes
+        timestamptz actualizado_en
+    }
+
+    COMPONENTE {
+        int id PK
+        int vehiculo_id FK
+        text nombre_malla "UNIQUE con vehiculo_id"
+        text etiqueta_visible
+        boolean editable
+        text color_base_hex "CHECK #RRGGBB"
+        int acabado_base_id FK
+    }
+
+    COLOR {
+        int id PK
+        text nombre
+        text codigo_hex "CHECK #RRGGBB"
+        boolean activo
+    }
+
+    ACABADO {
+        int id PK
+        text nombre "Mate | Brillante | Metalico"
+        numeric roughness "0..1"
+        numeric metalness "0..1"
+        numeric clearcoat "0..1"
+    }
+
+    ACCESORIO {
+        int id PK
+        text nombre
+        text tipo
+        text descripcion
+        text nombre_malla_3d
+        boolean activo
+    }
+
+    COMPATIBILIDAD {
+        int id PK
+        int vehiculo_id FK
+        int accesorio_id FK "UNIQUE con vehiculo_id"
+    }
+
+    CONFIGURACION {
+        uuid id PK
+        uuid usuario_id FK "ON DELETE CASCADE"
+        int vehiculo_id FK "ON DELETE RESTRICT"
+        text nombre_diseno
+        jsonb accesorios_activos "array de IDs"
+        timestamptz creado_en
+        timestamptz actualizado_en
+    }
+
+    DETALLE_CONFIGURACION {
+        int id PK
+        uuid configuracion_id FK "ON DELETE CASCADE"
+        int componente_id FK "ON DELETE RESTRICT"
+        int color_id FK "ON DELETE RESTRICT"
+        int acabado_id FK "ON DELETE RESTRICT"
+    }
+```
+
+Note: `acabado` values in seed use "Metálico"; diagram text ASCII avoids Mermaid issues; fine.
+
+Architecture.
+
+Reporte:
+- 31/31 with breakdown: auth 7, configuraciones 9, admin 7, glb 8 = 31. Yes.
+- Browser evidence.
+- Manual flows with exact results.
+- Incident log.
+
+Write these.</think>
+
+<｜DSML｜ calls>
+<｜DSML｜ invoke name="Write">
+<｜DSML｜ parameter name="content" string="true">flowchart LR
+    subgraph CLIENTE["Frontend React + Vite"]
+        direction TB
+        UI["Capa de Presentación<br/>Páginas, layouts, componentes"]
+        STATE["Estado en memoria<br/>AuthContext · EditorContext<br/>hooks"]
+        THREE["Motor 3D aislado<br/>modules/editor3d<br/>SceneManager · ModelLoader<br/>MaterialMutator · CameraRig"]
+        HTTP["Cliente HTTP<br/>api/client.js + módulos"]
+        UI --> STATE
+        STATE --> THREE
+        STATE --> HTTP
+    end
+
+    subgraph SERVIDOR["Backend Node.js + Express"]
+        direction TB
+        ROUTES["routes/*<br/>/api/auth · /api/vehiculos<br/>/api/configuraciones · /api/admin"]
+        MW["middlewares<br/>JWT · requireRole('Admin')<br/>uploadGlb · errorHandler"]
+        VAL["validators<br/>esquemas de entrada"]
+        CTRL["controllers<br/>respuestas uniformes"]
+        SVC["services<br/>reglas de negocio y transacciones"]
+        MODELS["models<br/>consultas SQL parametrizadas"]
+        ROUTES --> MW --> VAL --> CTRL --> SVC --> MODELS
+    end
+
+    subgraph DATOS["Persistencia"]
+        PG[("PostgreSQL 17<br/>13 tablas relacionales")]
+        STORAGE["storage/models<br/>archivos .glb validados"]
+    end
+
+    HTTP -- "JSON / JWT Bearer" --> ROUTES
+    MODELS --> PG
+    SVC --> STORAGE
+    STORAGE -- "/storage (CORS)" --> THREE
+
+    subgraph SEGURIDAD["Controles transversales"]
+        SEC["bcrypt · JWT · aislamiento por usuario (403)<br/>compatibilidad de accesorios (422)<br/>cabecera binaria glTF · límites de tamaño<br/>errores 5xx sin trazas internas"]
+    end
+
+    MW --- SEC
+    PG --- SEC
+```
