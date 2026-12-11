@@ -1,0 +1,32 @@
+{
+  "name": "motostudio-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST de MotoStudio: autenticación, catálogo, configuraciones y administración.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:migrate": "node scripts/runSql.js ../database/migrations/001_init_schema.sql",
+    "db:seed": "node scripts/runSql.js ../database/seeds/001_seed_master_data.sql",
+    "db:embedded": "node scripts/startEmbeddedDb.js",
+    "models:generate": "node scripts/generateGlbModels.js",
+    "test": "node --test --test-concurrency=1 tests/"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "embedded-postgres": "17.12.0-beta.19",
+    "supertest": "^7.0.0"
+  }
+}
