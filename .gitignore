@@ -13,12 +13,9 @@ dist/
 build/
 .vite/
 
-# Carpetas y documentación ignorada
-docs/
-frontend/
-client/
-*.md
-!README.md
+# Backend (ignorar todo el directorio)
+backend/
+database/
 
 # Logs
 logs/
@@ -32,15 +29,7 @@ coverage/
 .nyc_output/
 
 # PostgreSQL embebido usado por las pruebas
-backend/.tmp/
-backend/data/
 .pgdata/
-
-# Uploads temporales (los modelos .glb de muestra sí se versionan)
-backend/storage/temp/*
-!backend/storage/temp/.gitkeep
-backend/storage/renders/*
-!backend/storage/renders/.gitkeep
 
 # Sistema operativo / editor
 .DS_Store
